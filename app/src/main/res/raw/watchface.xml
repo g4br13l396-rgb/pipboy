@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pip-Boy - terminale retro a fosfori verdi - Watch Face Format v2 (Wear OS 5), 450x450 -->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <UserConfigurations>
+    <ColorConfiguration id="phosphor" displayName="color_label" defaultValue="0">
+      <ColorOption id="0" displayName="color_green" colors="#14FF5A"/>
+      <ColorOption id="1" displayName="color_amber" colors="#FFB000"/>
+      <ColorOption id="2" displayName="color_cyan" colors="#3DF5FF"/>
+      <ColorOption id="3" displayName="color_blue" colors="#4D9BFF"/>
+      <ColorOption id="4" displayName="color_red" colors="#FF4034"/>
+      <ColorOption id="5" displayName="color_white" colors="#F0F0F0"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#FF000000">
+
+    <!-- ============================== MODALITA' ATTIVA ============================== -->
+    <Group name="interactive" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+
+      <!-- grafica fissa (linee di scansione, schede, divisori, ECG, icona strada) -->
+      <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.phosphor]"><Image resource="bg"/></PartImage>
+
+      <!-- schede in alto (decorative) -->
+      <PartText x="100" y="62" width="80" height="24" alpha="150">
+        <Text align="CENTER"><Font family="dejavu_mono" size="13" color="[CONFIGURATION.phosphor]"><Template>STATO</Template></Font></Text>
+      </PartText>
+      <PartText x="186" y="62" width="78" height="24">
+        <Text align="CENTER"><Font family="dejavu_mono_bold" size="13" color="[CONFIGURATION.phosphor]"><Template>SALUTE</Template></Font></Text>
+      </PartText>
+      <PartText x="273" y="62" width="80" height="24" alpha="150">
+        <Text align="CENTER"><Font family="dejavu_mono" size="13" color="[CONFIGURATION.phosphor]"><Template>DATI</Template></Font></Text>
+      </PartText>
+
+      <!-- ora hh:mm e secondi -->
+      <PartText x="45" y="118" width="340" height="100">
+        <Text align="CENTER"><Font family="dejavu_mono_bold" size="78" color="[CONFIGURATION.phosphor]"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text>
+      </PartText>
+      <PartText x="353" y="160" width="50" height="40" alpha="150">
+        <Text align="CENTER"><Font family="dejavu_mono_bold" size="24" color="[CONFIGURATION.phosphor]"><Template>%02d<Parameter expression="[SECOND]"/></Template></Font></Text>
+      </PartText>
+
+      <!-- data: VEN 27 NOV 2026 -->
+      <PartText x="45" y="208" width="360" height="28">
+        <Text align="CENTER"><Font family="dejavu_mono_bold" size="17" color="[CONFIGURATION.phosphor]"><Upper><Template>%s %d %s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[YEAR]"/></Template></Upper></Font></Text>
+      </PartText>
+
+      <!-- batteria: 8 segmenti -->
+      <PartText x="62" y="262" width="40" height="18">
+        <Text align="START"><Font family="dejavu_mono_bold" size="13" color="[CONFIGURATION.phosphor]"><Template>BAT</Template></Font></Text>
+      </PartText>
+      <PartDraw x="100" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 0.0 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="113" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 12.5 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="126" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 25.0 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="139" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 37.5 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="152" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 50.0 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="165" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 62.5 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="178" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 75.0 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartDraw x="191" y="265" width="11" height="13">
+        <Transform target="alpha" value="[BATTERY_PERCENT] &gt; 87.5 ? 255 : 0"/>
+        <Rectangle x="0" y="0" width="11" height="13"><Fill color="[CONFIGURATION.phosphor]"/></Rectangle>
+      </PartDraw>
+      <PartText x="62" y="284" width="80" height="18" alpha="150">
+        <Text align="START"><Font family="dejavu_mono" size="13" color="[CONFIGURATION.phosphor]"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+      </PartText>
+
+      <!-- passi: barra piena a 10.000 -->
+      <PartText x="250" y="262" width="60" height="18">
+        <Text align="START"><Font family="dejavu_mono_bold" size="13" color="[CONFIGURATION.phosphor]"><Template>PASSI</Template></Font></Text>
+      </PartText>
+      <PartDraw x="302" y="268" width="96" height="6">
+        <Rectangle x="0" y="0" width="96" height="6">
+          <Transform target="width" value="96 * clamp([STEP_COUNT] / 10000.0, 0, 1)"/>
+          <Fill color="[CONFIGURATION.phosphor]"/>
+        </Rectangle>
+      </PartDraw>
+      <PartText x="250" y="284" width="160" height="18" alpha="150">
+        <Text align="START"><Font family="dejavu_mono" size="13" color="[CONFIGURATION.phosphor]"><Template>%d / 10000<Parameter expression="[STEP_COUNT]"/></Template></Font></Text>
+      </PartText>
+
+      <!-- battito (due trattini finche' non c'e' una misura) -->
+      <PartText x="170" y="353" width="42" height="26">
+        <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0"/>
+        <Text align="END"><Font family="dejavu_mono_bold" size="22" color="[CONFIGURATION.phosphor]"><Template>%d<Parameter expression="round([HEART_RATE])"/></Template></Font></Text>
+      </PartText>
+      <PartText x="170" y="353" width="42" height="26">
+        <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255"/>
+        <Text align="END"><Font family="dejavu_mono_bold" size="22" color="[CONFIGURATION.phosphor]"><Template>--</Template></Font></Text>
+      </PartText>
+      <PartText x="214" y="360" width="30" height="16" alpha="150">
+        <Text align="START"><Font family="dejavu_mono" size="11" color="[CONFIGURATION.phosphor]"><Template>BPM</Template></Font></Text>
+      </PartText>
+
+      <!-- distanza percorsa: stima dai passi (0,75 m per passo), in km con un decimale -->
+      <PartText x="300" y="353" width="54" height="26">
+        <Text align="END"><Font family="dejavu_mono_bold" size="22" color="[CONFIGURATION.phosphor]"><Template>%d,%d<Parameter expression="floor([STEP_COUNT] * 0.00075)"/><Parameter expression="floor([STEP_COUNT] * 0.0075) % 10"/></Template></Font></Text>
+      </PartText>
+      <PartText x="357" y="360" width="30" height="16" alpha="150">
+        <Text align="START"><Font family="dejavu_mono" size="11" color="[CONFIGURATION.phosphor]"><Template>KM</Template></Font></Text>
+      </PartText>
+
+      <!-- riga di stato con cursore lampeggiante (1 s acceso, 1 s spento) -->
+      <PartText x="80" y="394" width="290" height="18" alpha="150">
+        <Transform target="alpha" value="[SECOND] % 2 == 0 ? 150 : 0"/>
+        <Text align="CENTER"><Font family="dejavu_mono" size="12" color="[CONFIGURATION.phosphor]"><Template>&gt; SISTEMA OPERATIVO_</Template></Font></Text>
+      </PartText>
+      <PartText x="80" y="394" width="290" height="18" alpha="150">
+        <Transform target="alpha" value="[SECOND] % 2 == 0 ? 0 : 150"/>
+        <Text align="CENTER"><Font family="dejavu_mono" size="12" color="[CONFIGURATION.phosphor]"><Template>&gt; SISTEMA OPERATIVO </Template></Font></Text>
+      </PartText>
+
+    </Group>
+
+    <!-- ============================== ALWAYS-ON (AMBIENT) ============================== -->
+    <Group name="ambient" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <PartText x="45" y="170" width="360" height="100" alpha="140">
+        <Text align="CENTER"><Font family="dejavu_mono_bold" size="78" color="[CONFIGURATION.phosphor]"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text>
+      </PartText>
+      <PartText x="45" y="270" width="360" height="28" alpha="110">
+        <Text align="CENTER"><Font family="dejavu_mono_bold" size="17" color="[CONFIGURATION.phosphor]"><Upper><Template>%s %d %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text>
+      </PartText>
+    </Group>
+  </Scene>
+</WatchFace>

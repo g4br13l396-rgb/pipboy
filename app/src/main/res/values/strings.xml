@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Pip-Boy</string>
+    <string name="color_label">Colore fosfori</string>
+    <string name="color_green">Verde</string>
+    <string name="color_amber">Ambra</string>
+    <string name="color_cyan">Ciano</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_white">Bianco</string>
+</resources>
